@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeysNote - Bienvenida</title>
+    <style>
+        /* RESET BÁSICO */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #020617;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* FONDO ANIMADO */
+        .background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?q=80&w=2070') no-repeat center/cover;
+            filter: brightness(0.3) saturate(1.2);
+            z-index: -1;
+            transform: scale(1.1);
+            animation: slowZoom 20s infinite alternate;
+        }
+
+        /* MENÚ SUPERIOR */
+        nav {
+            position: absolute;
+            top: 0; width: 100%; padding: 30px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10;
+        }
+
+        .logo-nav { font-weight: bold; letter-spacing: 2px; font-size: 1.2rem; color: #3b82f6; }
+
+        .nav-links { display: flex; gap: 30px; }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover { color: white; text-shadow: 0 0 10px #3b82f6; }
+
+        /* CONTENEDOR PRINCIPAL TIPO CRISTAL */
+        .content {
+            text-align: center;
+            max-width: 600px;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: slideUp 1.2s ease-out;
+        }
+
+        .slogan { font-size: 12px; text-transform: uppercase; letter-spacing: 5px; color: #3b82f6; margin-bottom: 10px; display: block; }
+        
+        /* ESTILO ORIGINAL DE TUS LETRAS */
+        h1 { 
+            font-size: clamp(45px, 8vw, 80px); 
+            font-weight: 800; 
+            margin-bottom: 20px; 
+            background: linear-gradient(to right, #ffffff, #3b82f6); 
+            -webkit-background-clip: text; 
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent; 
+        }
+
+        /* Clase para que las letras aparezcan */
+        .letra {
+            opacity: 0;
+            display: inline-block;
+            transition: opacity 0.2s ease-out;
+        }
+
+        .aparecer { opacity: 1 !important; }
+
+        p { font-size: 18px; line-height: 1.6; margin-bottom: 40px; color: #cbd5e1; }
+
+        .btn-start { 
+            padding: 18px 60px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 50px; 
+            background: #3b82f6; 
+            color: white; 
+            cursor: pointer; 
+            transition: all 0.4s ease; 
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+        }
+        
+        .btn-start:hover { background: #2563eb; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(59, 130, 246, 0.5); }
+
+        /* VENTANA MODAL */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: #0f172a;
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .modal-content h2 { color: #3b82f6; margin-bottom: 15px; }
+        .modal-content p { font-size: 16px; color: #94a3b8; margin-bottom: 25px; line-height: 1.5; }
+        
+        .btn-close { 
+            background: none; 
+            border: 1px solid #3b82f6; 
+            color: #3b82f6; 
+            padding: 10px 25px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        
+        .btn-close:hover { background: #3b82f6; color: white; }
+
+        /* ANIMACIONES */
+        @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body onclick="tocarArpegio()"> 
+    <div class="background"></div>
+
+    <nav>
+        <div class="logo-nav">KN</div>
+        <div class="nav-links">
+            <a onclick="location.reload()">Inicio</a>
+            <a onclick="abrirModal('método')">Método</a>
+            <a onclick="abrirModal('sobre')">Sobre Nosotros</a>
+            <a onclick="abrirModal('soporte')">Soporte</a>
+        </div>
+    </nav>
+
+    <main class="content">
+        <span class="slogan">Unforgettable Experience</span>
+        <h1 id="tituloPrincipal"></h1> <p>Domina el piano con una experiencia interactiva única. Aprende, practica y desbloquea tu talento musical hoy mismo.</p>
+        <button class="btn-start" onclick="entrar()">Empezar Viaje 🎹</button>
+        <div style="margin-top: 40px; font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 2px;">KEYSNOTE ACADEMY • 2026</div>
+    </main>
+
+    <div id="miModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitulo">Título</h2>
+            <p id="modalTexto">Texto informativo aquí.</p>
+            <button class="btn-close" onclick="cerrarModal()">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        let yaSonó = false;
+        const nombre = "KeysNote";
+        const h1 = document.getElementById("tituloPrincipal");
+
+        // Notas del arpegio (Rebemol: Db, F, Ab, Db...)
+        const notas = [
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/Db4.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/F4.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/Ab4.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/Db5.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/F5.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/Ab5.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/Db6.mp3",
+            "https://raw.githubusercontent.com/fuhton/piano-mp3/master/piano-mp3/F6.mp3"
+        ];
+
+        // Pre-cargar las letras como invisibles
+        nombre.split('').forEach(l => {
+            const span = document.createElement("span");
+            span.innerText = l;
+            span.classList.add("letra");
+            h1.appendChild(span);
+        });
+
+        function tocarArpegio() {
+            if (yaSonó) return;
+            yaSonó = true;
+
+            const spans = document.querySelectorAll(".letra");
+            
+            spans.forEach((span, i) => {
+                setTimeout(() => {
+                    // Toca la nota
+                    const audio = new Audio(notas[i % notas.length]);
+                    audio.play();
+                    // Muestra la letra al mismo tiempo
+                    span.classList.add("aparecer");
+                }, i * 250); // El delay crea el efecto de arpegio (una tras otra)
+            });
+        }
+
+        function entrar() {
+            const content = document.querySelector('.content');
+            content.style.opacity = "0";
+            content.style.transform = "scale(0.98) translateY(-10px)";
+            content.style.transition = "0.5s ease-in-out";
+            setTimeout(() => { window.location.href = "menu.html"; }, 500);
+        }
+
+        function abrirModal(tipo) {
+            const modal = document.getElementById('miModal');
+            const titulo = document.getElementById('modalTitulo');
+            const texto = document.getElementById('modalTexto');
+
+            if(tipo === 'método') {
+                titulo.innerText = "Nuestro Método";
+                texto.innerText = "KeysNote utiliza un sistema de aprendizaje progresivo basado en 20 niveles.";
+            } else if(tipo === 'sobre') {
+                titulo.innerText = "Sobre KeysNote";
+                texto.innerHTML = "Somos una academia interactiva...";
+            } else {
+                titulo.innerText = "Soporte Técnico";
+                texto.innerHTML = "wildalysvaldez2@gmail.com";
+            }
+            modal.style.display = "flex";
+        }
+
+        function cerrarModal() {
+            document.getElementById('miModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('miModal');
+            if (event.target == modal) cerrarModal();
+        }
+        
+    </script>
+</body>
+</html>
